@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 export default function ProtectedRoute({ children, allowedRoles }) {
   const location = useLocation();
   const token = localStorage.getItem("token");
-  let user = null;
+  let user;
   try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch { user = null; }
 
   if (!token || !user) return <Navigate to="/login" state={{ from: location }} replace />;

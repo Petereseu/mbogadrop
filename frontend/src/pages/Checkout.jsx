@@ -8,7 +8,7 @@ export default function Checkout() {
 
     const navigate = useNavigate();
 
-    const [cart, setCart] = useState(() => {
+    const [cart] = useState(() => {
         try { return JSON.parse(localStorage.getItem("cart")) || []; }
         catch { return []; }
     });

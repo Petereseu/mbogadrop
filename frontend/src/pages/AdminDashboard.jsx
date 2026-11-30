@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaBoxes, FaStore, FaUsers, FaShoppingBasket, FaCoins } from "react-icons/fa";
+import { FaBoxes, FaStore, FaUsers, FaShoppingBasket } from "react-icons/fa";
 import api from "../services/api";
 import "../styles/dashboard.css";
 
