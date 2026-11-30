@@ -12,8 +12,8 @@ const verifyToken = async (req, res, next) => {
       issuer: "mbogadrop",
       audience: "mbogadrop-app",
     });
-    const [rows] = await db.query("SELECT id, role, is_active FROM users WHERE id = ? LIMIT 1", [token.id]);
-    if (!rows.length || !Number(rows[0].is_active)) {
+    const [rows] = await db.query("SELECT id, role FROM users WHERE id = ? LIMIT 1", [token.id]);
+    if (!rows.length) {
       return res.status(401).json({ message: "Your session is no longer active." });
     }
     req.user = { id: rows[0].id, role: rows[0].role };

@@ -71,7 +71,7 @@ const login = async (req, res) => {
 
     const phone = normalizePhone(loginId);
     const [users] = await db.query("SELECT * FROM users WHERE phone = ? LIMIT 1", [phone || loginId]);
-    if (!users.length || !Number(users[0].is_active)) return res.status(401).json({ message: "The phone number or password is incorrect." });
+    if (!users.length) return res.status(401).json({ message: "The phone number or password is incorrect." });
     if (!(await bcrypt.compare(String(password), users[0].password_hash))) return res.status(401).json({ message: "The phone number or password is incorrect." });
 
     const user = publicUser(users[0]);
@@ -83,7 +83,7 @@ const login = async (req, res) => {
 };
 
 const me = async (req, res) => {
-  const [users] = await db.query("SELECT id, full_name, phone, email, role, location FROM users WHERE id = ? AND is_active = 1 LIMIT 1", [req.user.id]);
+  const [users] = await db.query("SELECT id, full_name, phone, email, role, location FROM users WHERE id = ? LIMIT 1", [req.user.id]);
   if (!users.length) return res.status(401).json({ message: "Account not found." });
   return res.json({ user: publicUser(users[0]) });
 };
