@@ -5,7 +5,7 @@ import {
   FaLeaf,
 } from "react-icons/fa";
 
-import "../styles/vendorDashboard.css";
+import "../styles/VendorDashboard.css";
 
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/api\/?$/, "") || window.location.origin;
 
