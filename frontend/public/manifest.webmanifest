@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "MbogaDrop — Fresh produce marketplace",
+  "short_name": "MbogaDrop",
+  "description": "Buy fresh vegetables and groceries from trusted Mama Mbogas near you.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f9fbf7",
+  "theme_color": "#2e7d32",
+  "categories": ["shopping", "food", "groceries"],
+  "icons": [
+    { "src": "/icons/nairohunt.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

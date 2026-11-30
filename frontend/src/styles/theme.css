@@ -1,0 +1,80 @@
+/* =========================================
+   MbogaDrop Theme
+========================================= */
+
+:root {
+
+    /* Brand */
+
+    --primary: #2E7D32;
+    --primary-dark: #1B5E20;
+    --primary-light: #43A047;
+
+    --secondary: #FF9800;
+    --secondary-dark: #F57C00;
+
+    /* Backgrounds */
+
+    --background: #F7FAF5;
+    --surface: #FFFFFF;
+
+    /* Text */
+
+    --text: #222;
+    --text-light: #666;
+    --text-muted: #9CA3AF;
+
+    /* Borders */
+
+    --border: #E7ECE7;
+
+    /* Radius */
+
+    --radius-sm: 10px;
+    --radius: 18px;
+    --radius-lg: 24px;
+
+    /* Shadows */
+
+    --shadow-sm:
+        0 4px 12px rgba(0, 0, 0, .05);
+
+    --shadow:
+        0 10px 35px rgba(0, 0, 0, .08);
+
+    --shadow-lg:
+        0 18px 40px rgba(0, 0, 0, .12);
+
+    /* Animation */
+
+    --transition: .3s ease;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F4F1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A5D6A7;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #66BB6A;
+}
+
+/* Spacing */
+
+--space-xs:8px;
+--space-sm:12px;
+--space-md:20px;
+--space-lg:30px;
+--space-xl:50px;
+--space-2xl:80px;

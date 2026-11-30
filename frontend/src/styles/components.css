@@ -1,0 +1,278 @@
+/* ======================================
+        MbogaDrop UI Components
+====================================== */
+
+/* Page Container */
+
+.page-container {
+    width: min(1400px, 92%);
+    margin: auto;
+    padding: 40px 0;
+}
+
+/* Section */
+
+.section {
+    margin-bottom: 60px;
+}
+
+/* Card */
+
+.card {
+
+    background: var(--surface);
+
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+
+    padding: 24px;
+
+    transition: var(--transition);
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+/* Buttons */
+
+.btn {
+
+    border: none;
+
+    cursor: pointer;
+
+    padding: 14px 26px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+.btn-primary {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.btn-primary:hover {
+
+    background: var(--primary-dark);
+
+}
+
+.btn-secondary {
+
+    background: white;
+
+    color: var(--primary);
+
+    border: 2px solid var(--primary);
+
+}
+
+.btn-secondary:hover {
+
+    background: var(--primary);
+
+    color: white;
+
+}
+
+.btn-danger {
+
+    background: #D32F2F;
+
+    color: white;
+
+}
+
+.btn-danger:hover {
+
+    background: #B71C1C;
+
+}
+
+/* Inputs */
+
+.input {
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    transition: var(--transition);
+
+}
+
+.input:focus {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, .12);
+
+}
+
+/* Badges */
+
+.badge {
+
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    border-radius: 25px;
+
+    font-size: .8rem;
+
+    font-weight: 600;
+
+}
+
+.badge-success {
+
+    background: #E8F5E9;
+
+    color: var(--primary);
+
+}
+
+.badge-warning {
+
+    background: #FFF3E0;
+
+    color: #EF6C00;
+
+}
+
+.badge-danger {
+
+    background: #FFEBEE;
+
+    color: #D32F2F;
+
+}
+
+/* Flex Helpers */
+
+.flex {
+
+    display: flex;
+
+}
+
+.flex-between {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.flex-center {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+/* Grid */
+
+.grid-2 {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px;
+
+}
+
+.grid-3 {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+}
+
+.grid-4 {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 30px;
+
+}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+/* ===================================
+            Page Header
+=================================== */
+
+.page-header {
+
+    margin-bottom: 40px;
+
+}
+
+.page-title {
+
+    font-size: 2.3rem;
+
+    font-weight: 700;
+
+    color: var(--primary-dark);
+
+    margin-bottom: 10px;
+
+}
+
+.page-subtitle {
+
+    color: var(--text-light);
+
+    font-size: 1rem;
+
+    max-width: 700px;
+
+}
+
+

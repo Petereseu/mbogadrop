@@ -1,0 +1,908 @@
+/* ==========================================
+   MAMA MBOGA DASHBOARD
+==========================================*/
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px;
+    background: #f7f8fa;
+    min-height: 100vh;
+}
+
+/* ==========================================
+HEADER
+==========================================*/
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-tag {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 18px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.dashboard-header h1 {
+    font-size: 2.2rem;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #666;
+    max-width: 550px;
+}
+
+.orders-btn {
+    background: #2e7d32;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.orders-btn:hover {
+    background: #256628;
+}
+
+/* ==========================================
+MESSAGE
+==========================================*/
+
+.dashboard-message {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 15px;
+    border-left: 5px solid #2e7d32;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+SECTIONS
+==========================================*/
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0 18px;
+}
+
+.section-header h2 {
+    color: #222;
+    font-size: 1.6rem;
+}
+
+.section-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ==========================================
+PRODUCT GRID
+==========================================*/
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+}
+
+/* ==========================================
+PRODUCT CARD
+==========================================*/
+
+.inventory-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .07);
+    transition: .35s;
+}
+
+.inventory-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+}
+
+.inventory-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.inventory-body {
+    padding: 18px;
+}
+
+.inventory-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.inventory-top h3 {
+    font-size: 1.2rem;
+    color: #222;
+    margin-bottom: 6px;
+}
+
+.category-pill {
+    display: inline-block;
+    background: #eef7ee;
+    color: #2e7d32;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.price-tag {
+    text-align: right;
+}
+
+.price-tag strong {
+    display: block;
+    color: #2e7d32;
+    font-size: 1.1rem;
+}
+
+.price-tag small {
+    color: #777;
+}
+
+.inventory-description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 48px;
+}
+
+/* ==========================================
+STOCK
+==========================================*/
+
+.stock-section {
+    margin-top: 18px;
+}
+
+.stock-section span {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.stock-bar {
+    width: 100%;
+    height: 9px;
+    background: #ececec;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.stock-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #43a047, #81c784);
+    border-radius: 50px;
+}
+/* ==========================================
+ACTION BUTTONS
+==========================================*/
+
+.inventory-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.inventory-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.edit-btn {
+    background: #1976d2;
+    color: #fff;
+}
+
+.edit-btn:hover {
+    background: #125aa3;
+}
+
+.restock-btn {
+    background: #ff9800;
+    color: #fff;
+}
+
+.restock-btn:hover {
+    background: #f57c00;
+}
+
+.delete-btn {
+    background: #e53935;
+    color: #fff;
+}
+
+.delete-btn:hover {
+    background: #c62828;
+}
+
+/* ==========================================
+EMPTY STATE
+==========================================*/
+
+.empty-products {
+    background: #fff;
+    border-radius: 18px;
+    padding: 60px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+}
+
+.empty-products h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.empty-products p {
+    color: #777;
+}
+
+/* ==========================================
+ADD PRODUCT CARD
+==========================================*/
+
+.product-form-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #444;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: .3s;
+    width: 100%;
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, .12);
+}
+
+/* ==========================================
+FORM BUTTONS
+==========================================*/
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.save-btn {
+    background: #2e7d32;
+    color: #fff;
+}
+
+.save-btn:hover {
+    background: #256628;
+}
+
+.cancel-btn {
+    background: #ececec;
+    color: #444;
+}
+
+.cancel-btn:hover {
+    background: #dcdcdc;
+}
+
+/* ==========================================
+RESTOCK MODAL
+==========================================*/
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.restock-modal {
+    width: 420px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    animation: popup .35s ease;
+}
+
+.restock-modal h2 {
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.restock-modal p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.restock-modal input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.restock-modal input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+/* ==========================================
+RESPONSIVE
+==========================================*/
+
+@media (max-width:1200px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width:992px) {
+
+    .dashboard-container {
+        padding: 25px;
+    }
+
+    .inventory-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width:768px) {
+
+    .dashboard-container {
+        padding: 18px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard-header p {
+        font-size: 14px;
+    }
+
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-actions {
+        flex-direction: column;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .restock-modal {
+        width: 95%;
+        padding: 22px;
+    }
+
+}
+
+@media (max-width:500px) {
+
+    .dashboard-header h1 {
+        font-size: 1.55rem;
+    }
+
+    .dashboard-tag {
+        font-size: 12px;
+    }
+
+    .orders-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .product-form-card {
+        padding: 20px;
+    }
+
+    .inventory-body {
+        padding: 15px;
+    }
+
+}
+
+/* ==========================================
+ANIMATIONS
+==========================================*/
+
+@keyframes popup {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.dashboard-container {
+    animation: fadeIn .45s ease;
+}
+
+.inventory-card {
+    animation: fadeIn .45s ease;
+}
+
+/* ==========================================
+SCROLLBAR
+==========================================*/
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ececec;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #43a047;
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2e7d32;
+}
+
+/* ==========================================
+UTILITY
+==========================================*/
+
+.hidden {
+    display: none;
+}
+
+.text-success {
+    color: #2e7d32;
+}
+
+.text-danger {
+    color: #d32f2f;
+}
+
+.text-warning {
+    color: #fb8c00;
+}
+
+.mt-1 {
+    margin-top: 10px;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+.mt-3 {
+    margin-top: 30px;
+}
+
+.mb-1 {
+    margin-bottom: 10px;
+}
+
+.mb-2 {
+    margin-bottom: 20px;
+}
+
+.mb-3 {
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+SMOOTH TRANSITIONS
+==========================================*/
+
+button,
+input,
+textarea,
+.inventory-card,
+.orders-btn,
+.category-pill,
+.stock-fill {
+    transition: all .3s ease;
+}
+/* =========================================
+   RESTOCK MODAL
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    animation: fadeIn .25s ease;
+}
+
+.restock-modal {
+    width: 95%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
+}
+
+.restock-modal h2 {
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.restock-modal p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.restock-modal input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.save-btn,
+.edit-btn,
+.delete-btn,
+.restock-btn,
+.cancel-btn {
+    border: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.save-btn {
+    background: #2e7d32;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #256628;
+}
+
+.edit-btn {
+    background: #1976d2;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #1565c0;
+}
+
+.restock-btn {
+    background: #ff9800;
+    color: white;
+}
+
+.restock-btn:hover {
+    background: #ef6c00;
+}
+
+.delete-btn {
+    background: #e53935;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #c62828;
+}
+
+.cancel-btn {
+    background: #eceff1;
+    color: #444;
+}
+
+.cancel-btn:hover {
+    background: #d5dadd;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.dashboard-message {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 15px 20px;
+    border-left: 5px solid #2e7d32;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-products {
+    background: #fff;
+    border-radius: 20px;
+    padding: 60px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .05);
+}
+
+.empty-products h3 {
+    color: #2e7d32;
+    margin-bottom: 12px;
+}
+
+.empty-products p {
+    color: #777;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b0b0b0;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1200px) {
+
+    .dashboard-top {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:992px) {
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-top {
+        gap: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .product-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .product-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .product-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .product-actions button {
+        width: 100%;
+    }
+
+}
+
+@media(max-width:560px) {
+
+    .dashboard-container {
+        padding: 20px 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+
+}
