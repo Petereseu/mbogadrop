@@ -2,7 +2,7 @@ services:
   - type: web
     name: mbogadrop
     runtime: node
-    buildCommand: npm install && npm run build
+    buildCommand: npm install && npm --prefix frontend install && npm run build
     startCommand: NODE_ENV=production node src/server.js
     healthCheckPath: /api/health
     envVars:
@@ -11,11 +11,11 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        sync: false
+        value: https://mbogadrop.onrender.com
       - key: DB_HOST
-        sync: false
+        value: iriguchi.proxy.rlwy.net
       - key: DB_PORT
-        value: "3306"
+        value: "38189"
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
