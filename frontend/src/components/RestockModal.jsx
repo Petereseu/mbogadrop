@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "../styles/VendorDashboard.css";
 
 export default function RestockModal({
@@ -8,12 +8,6 @@ export default function RestockModal({
   onSubmit,
 }) {
   const [quantity, setQuantity] = useState("");
-
-  useEffect(() => {
-    if (open) {
-      setQuantity("");
-    }
-  }, [open]);
 
   if (!open || !product) return null;
 

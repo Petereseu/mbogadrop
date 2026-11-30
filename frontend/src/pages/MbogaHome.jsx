@@ -31,7 +31,7 @@ export default function MbogaHome() {
   return <main className="mboga-page">
     <section className="mboga-hero">
       <div><span className="mboga-eyebrow"><FaLeaf /> Fresh from local sellers</span><h1>Fresh produce,<br /><em>delivered with care.</em></h1><p>Shop vegetables and groceries directly from trusted Mama Mbogas near you.</p>
-        <div className="mboga-search"><FaSearch /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search tomatoes, sukuma, onions..." /><button onClick={() => document.getElementById("fresh-products")?.scrollIntoView({ behavior: "smooth" })}>Search</button></div>
+        <form className="mboga-search" onSubmit={(event) => { event.preventDefault(); document.getElementById("fresh-products")?.scrollIntoView({ behavior: "smooth" }); }}><FaSearch /><input aria-label="Search produce" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search tomatoes, sukuma, onions..." /><button type="submit">Search</button></form>
       </div>
       <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90" alt="Fresh market produce" />
     </section>

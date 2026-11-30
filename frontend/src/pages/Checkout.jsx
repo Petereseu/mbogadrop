@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createOrder } from "../services/orderService";
 
@@ -8,7 +8,10 @@ export default function Checkout() {
 
     const navigate = useNavigate();
 
-    const [cart, setCart] = useState([]);
+    const [cart, setCart] = useState(() => {
+        try { return JSON.parse(localStorage.getItem("cart")) || []; }
+        catch { return []; }
+    });
 
     const [formData, setFormData] = useState({
         full_name: "",
@@ -19,15 +22,6 @@ export default function Checkout() {
     const [loading, setLoading] = useState(false);
 
     const [message, setMessage] = useState("");
-
-    useEffect(() => {
-
-        const storedCart =
-            JSON.parse(localStorage.getItem("cart")) || [];
-
-        setCart(storedCart);
-
-    }, []);
 
     const totalItems = cart.reduce(
         (sum, item) => sum + item.quantity,

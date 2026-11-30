@@ -8,29 +8,20 @@ export default function MyOrders() {
 
     const [orders, setOrders] = useState([]);
 
-    useEffect(() => {
-
-        loadOrders();
-
-    }, []);
-
     const loadOrders = async () => {
-
         try {
-
             const data = await getMyOrders();
-
             setOrders(data);
-
-        }
-
-        catch (error) {
-
+        } catch (error) {
             console.error(error);
-
         }
-
     };
+
+    useEffect(() => {
+        void (async () => {
+            await loadOrders();
+        })();
+    }, []);
 
     const statusBadge = (status) => {
 

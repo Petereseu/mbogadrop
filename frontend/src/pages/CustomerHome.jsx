@@ -20,10 +20,6 @@ export default function CustomerHome() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadMamaMbogas();
-  }, []);
-
   const loadMamaMbogas = async () => {
     try {
       setLoading(true);
@@ -37,6 +33,12 @@ export default function CustomerHome() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    void (async () => {
+      await loadMamaMbogas();
+    })();
+  }, []);
 
   const filteredMamas = useMemo(() => {
     return mamaMbogas.filter((mama) =>

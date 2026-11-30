@@ -11,10 +11,6 @@ export default function MamaMbogas() {
   const [mamaMbogas, setMamaMbogas] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadMamaMbogas();
-  }, []);
-
   const loadMamaMbogas = async () => {
     try {
       const data = await getMamaMbogas(user.location);
@@ -25,6 +21,12 @@ export default function MamaMbogas() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    void (async () => {
+      await loadMamaMbogas();
+    })();
+  }, []);
 
   const openShop = (mama) => {
     navigate(`/shop/${mama.id}`);
