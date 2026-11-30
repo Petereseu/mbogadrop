@@ -22,3 +22,4 @@ services:
         sync: false
       - key: DB_NAME
         sync: false
+    plan: free
