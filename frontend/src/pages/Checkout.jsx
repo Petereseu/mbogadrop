@@ -13,10 +13,11 @@ export default function Checkout() {
         catch { return []; }
     });
 
+    const loggedUser = (() => { try { return JSON.parse(localStorage.getItem("user") || "null"); } catch { return null; } })();
     const [formData, setFormData] = useState({
-        full_name: "",
-        phone: "",
-        delivery_address: "",
+        full_name: loggedUser?.full_name || "",
+        phone: loggedUser?.phone || "",
+        delivery_address: loggedUser?.location || "",
     });
 
     const [loading, setLoading] = useState(false);

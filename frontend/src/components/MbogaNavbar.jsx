@@ -38,7 +38,8 @@ export default function MbogaNavbar() {
       </button>
       <nav className={menuOpen ? "mboga-nav-open" : ""}>
         <NavLink to="/" onClick={() => setMenuOpen(false)}>Marketplace</NavLink>
-        {user?.role === "customer" && <NavLink to="/mama-mbogas" onClick={() => setMenuOpen(false)}>Mama Mbogas</NavLink>}
+        {user?.role === "customer" && <><NavLink to="/mama-mbogas" onClick={() => setMenuOpen(false)}>Mama Mbogas</NavLink><NavLink to="/my-orders" onClick={() => setMenuOpen(false)}>My Orders</NavLink></>}
+        {user?.role === "mama_mboga" && <NavLink to="/incoming-orders" onClick={() => setMenuOpen(false)}>Incoming Orders</NavLink>}
         {user && <NavLink to={dashboard} onClick={() => setMenuOpen(false)}><FaStore /> Dashboard</NavLink>}
       </nav>
       <div className="mboga-nav-actions">
